@@ -521,7 +521,7 @@ In order to <dfn>create a CPU depth information instance</dfn> given {{XRFrame}}
 </div>
 
 <div class="example">
-The following code demonstrates how depth data can be obtained within {{XRFrameRequestCallback}}. It is assumed that the session that has depth sensing enabled, with usage set to "cpu-optimized" and data format set to "luminance-alpha":
+The following code demonstrates how depth data can be obtained within {{XRFrameRequestCallback}}. It is assumed that the session has depth sensing enabled, with usage set to "cpu-optimized" and data format set to "luminance-alpha":
 
 <pre highlight="js">
 
@@ -646,7 +646,7 @@ In order to <dfn>create a WebGL depth information instance</dfn> given {{XRFrame
 </div>
 
 <div class="example">
-The following code demonstrates how depth data can be obtained within {{XRFrameRequestCallback}}. It is assumed that the session that has depth sensing enabled, with usage set to "gpu-optimized" and data format set to "luminance-alpha":
+The following code demonstrates how depth data can be obtained within {{XRFrameRequestCallback}}. It is assumed that the session has depth sensing enabled, with usage set to "gpu-optimized" and data format set to "luminance-alpha":
 
 <pre highlight="js">
 
@@ -669,7 +669,7 @@ function requestAnimationFrameCallback(t, frame) {
 }
 </pre>
 
-Once the {{XRWebGLDepthInformation}} is obtained, it can be used to discover a distance from the view plane to user's environment (see [[#results-interpretation]] section for details). The below code demonstrates how the data can transferred to the shader:
+Once the {{XRWebGLDepthInformation}} is obtained, it can be used to discover a distance from the view plane to user's environment (see [[#results-interpretation]] section for details). The below code demonstrates how the data can be transferred to the shader:
 
 <pre highlight="js">
 
