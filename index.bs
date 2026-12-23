@@ -581,7 +581,7 @@ partial interface XRWebGLBinding {
 };
 </script>
 
-The <dfn method for="XRWebGLDepthInformation">getDepthInformation(view)</dfn> method, when invoked on an {{XRWebGLBinding}}, signals that the application wants to [=obtain WebGL depth information=] relevant for the frame.
+The <dfn method for="XRWebGLBinding">getDepthInformation(view)</dfn> method, when invoked on an {{XRWebGLBinding}}, signals that the application wants to [=obtain WebGL depth information=] relevant for the frame.
 
 <div class="algorithm" data-algorithm="obtain-webgl-depth-information">
 
@@ -603,15 +603,15 @@ When {{XRWebGLBinding/getDepthInformation(view)}} method is invoked on a {{XRWeb
 
 In order to <dfn>create a WebGL depth information instance</dfn> given {{XRFrame}} |frame| and {{XRView}} |view|, the user agent MUST run the following steps:
     1. Let |result| be a new instance of {{XRWebGLDepthInformation}}.
-    1. Initialize |time| as follows:
-          <dl class="switch">
-            <dt> If the {{XRSession}} was created with {{XRDepthStateInit/matchDepthView}} set to <code>true</code>:
-              <dd> Let |time| be |frame|'s [=XRFrame/time=].
-            <dt> Otherwise
-              <dd> Let |time| be time that the |device| captured the depth information.
-          </dl>
     1. Let |session| be |frame|'s {{XRFrame/session}}.
     1. Let |device| be the |session|'s [=XRSession/XR device=].
+    1. Initialize |time| as follows:
+          <dl class="switch">
+            <dt> If |session| was created with {{XRDepthStateInit/matchDepthView}} set to <code>true</code>:
+              <dd> Let |time| be |frame|'s [=XRFrame/time=].
+            <dt> Otherwise
+              <dd> Let |time| be the time that |device| captured the depth information.
+          </dl>
     1. If {{XRSession/depthActive}} is <code>false</code>, return <code>null</code> and abort these steps.
     1. Let |nativeDepthInformation| be the [=native depth information=] obtained by querying |device|'s [=native depth sensing=] for the depth information valid as of |time|, for specified |view|, taking into account |session|'s {{XRSession/depthType}}, {{XRSession/depthUsage}}, and {{XRSession/depthDataFormat}}.
     1. If |nativeDepthInformation| is <code>null</code>, return <code>null</code> and abort these steps.
