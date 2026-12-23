@@ -686,8 +686,8 @@ const programInfo = {
 function useWebGLDepthInformation(view, depthInformation) {
   // ...
 
-  gl.bindTexture(gl.TEXTURE_2D, depthInformation.texture);
   gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, depthInformation.texture);
   gl.uniform1i(programInfo.uniformLocations.depthTexture, 0);
 
   gl.uniformMatrix4fv(
